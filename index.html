@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Vectorizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Raster to Vector Converter</h1>
+  
+  <div class="upload-box">
+    <p>Upload your image (JPG/PNG):</p>
+    <input type="file" id="fileInput" accept="image/png, image/jpeg">
+    <br>
+    <button id="uploadBtn">Vectorize</button>
+  </div>
+
+  <div id="preview"></div>
+
+  <div id="output">
+  <h3>Vectorized Output (SVG):</h3>
+  <div id="svgContainer" class="svg-preview"></div>
+  <button id="downloadBtn" style="display:none;">Download SVG</button>
+</div>
+
+
+  <script>
+    const fileInput = document.getElementById("fileInput");
+    const preview = document.getElementById("preview");
+    const uploadBtn = document.getElementById("uploadBtn");
+    const svgContainer = document.getElementById("svgContainer");
+
+    // Preview uploaded image
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          preview.innerHTML = `<img src="${e.target.result}" width="200">`;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Send to backend
+    uploadBtn.addEventListener("click", async () => {
+      const file = fileInput.files[0];
+      if (!file) {
+        alert("Please upload an image first!");
+        return;
+      }
+
+      let formData = new FormData();
+      formData.append("image", file);
+
+      try {
+        const response = await fetch("http://127.0.0.1:5000/vectorize", {
+          method: "POST",
+          body: formData
+        });
+
+        if (!response.ok) throw new Error("Vectorization failed!");
+
+        const svgText = await response.text();
+        svgContainer.innerHTML = svgText;
+      } catch (err) {
+        alert("Error: " + err.message);
+      }
+    });
+  </script>
+</body>
+</html>

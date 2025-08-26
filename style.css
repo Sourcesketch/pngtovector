@@ -1,0 +1,65 @@
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  margin: 50px;
+  background: #f4f4f9;
+}
+
+h1 {
+  color: #333;
+}
+
+.upload-box {
+  border: 2px dashed #666;
+  padding: 20px;
+  margin: 20px auto;
+  width: 300px;
+  background: white;
+}
+
+input[type="file"] {
+  margin: 15px 0;
+}
+
+button {
+  background: #0077ff;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #005dc1;
+}
+
+#preview {
+  margin-top: 20px;
+  max-width: 300px;
+  border: 1px solid #ccc;
+  background: white;
+  padding: 10px;
+}
+
+#output {
+  margin-top: 30px;
+  background: #fff;
+  border: 1px solid #ccc;
+  padding: 20px;
+}
+#svgContainer {
+  margin-top: 20px;
+  background: #fff;
+  border: 1px solid #ccc;
+  padding: 20px;
+  max-width: 100%;
+  overflow: auto;  /* scroll if too large */
+}
+
+#svgContainer svg {
+  width: 100%;       /* scale SVG to fit container */
+  height: auto;      /* maintain aspect ratio */
+  display: block;
+  margin: auto;
+}
